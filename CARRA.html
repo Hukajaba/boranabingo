@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎰 Nageelle Boorana BINGO — 200 Players</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* ============ THEME VARIABLES ============ */
+:root{
+  --bg1:#0b1220; --bg2:#1a2a4a;
+  --panel:#141e33; --panel2:#1b2740; --line:#2a3752;
+  --text:#e8eefb; --muted:#8ba0bf;
+  --accent:#3b82f6; --accent2:#2563eb;
+  --gold:#f5b800; --gold2:#ffd75e;
+  --green:#22c55e; --red:#ef4444; --purple:#8b5cf6;
+  --radius:14px;
+  --wm:none;
+}
+html,body{height:100%}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:radial-gradient(1200px 700px at 50% -10%,var(--bg2) 0%,var(--bg1) 62%) fixed;
+  color:var(--text);min-height:100vh;padding:12px;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:var(--wm);background-repeat:no-repeat;
+  background-position:center 40%;background-size:min(46vw,520px);
+  opacity:.055;filter:grayscale(20%);
+}
+body.no-wm::before{display:none}
+.wrap{position:relative;z-index:1;max-width:1720px;margin:0 auto}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,var(--panel),rgba(0,0,0,.25));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);margin-bottom:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:52px;height:52px;flex:0 0 52px;border-radius:14px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  box-shadow:0 0 22px rgba(245,184,0,.4);color:#141414;
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+h1{
+  font-size:1.12rem;letter-spacing:1.3px;font-weight:900;line-height:1.2;
+  background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sub{font-size:.68rem;color:var(--muted);letter-spacing:.4px;margin-top:3px}
+.top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lang-selector{display:flex;gap:5px;flex-wrap:wrap}
+.lang-btn{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--muted);
+  padding:7px 12px;border-radius:9px;cursor:pointer;font-size:.72rem;
+  font-weight:800;transition:.18s;font-family:inherit;
+}
+.lang-btn:hover{border-color:var(--accent);color:var(--text)}
+.lang-btn.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-color:var(--accent);color:#fff;box-shadow:0 0 16px rgba(59,130,246,.45);
+}
+.icon-btn{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--text);
+  width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+  transition:.18s;display:flex;align-items:center;justify-content:center;
+}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.icon-btn.off{opacity:.42}
+
+/* ============ SETTINGS PANEL ============ */
+.settings{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:12px;
+}
+.settings.open{max-height:720px;overflow-y:auto}
+.settings-inner{padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.set-group h3{
+  font-size:.66rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);
+  margin-bottom:8px;font-weight:900;
+}
+.set-group label{display:block;font-size:.68rem;color:var(--muted);margin:6px 0 3px;font-weight:700}
+.set-group input[type=text],.set-group input[type=number],.set-group select{
+  width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:8px 10px;border-radius:8px;font-size:.74rem;font-family:inherit;font-weight:600;
+}
+.set-group input[type=color]{
+  width:100%;height:36px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;cursor:pointer;padding:2px;
+}
+.set-group input[type=file]{
+  width:100%;font-size:.68rem;color:var(--muted);
+}
+.theme-chips{display:flex;flex-wrap:wrap;gap:6px}
+.theme-chip{
+  border:2px solid transparent;border-radius:9px;padding:6px 10px;cursor:pointer;
+  font-size:.68rem;font-weight:800;color:#fff;transition:.18s;font-family:inherit;
+}
+.theme-chip:hover{transform:translateY(-1px)}
+.theme-chip.active{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.35)}
+.toggle-row{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--muted);font-weight:700;margin-top:8px}
+.toggle-row input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+
+/* ============ LAYOUT ============ */
+.layout{
+  display:grid;grid-template-columns:300px 320px minmax(0,1fr);
+  gap:12px;align-items:start;margin-bottom:12px;
+}
+@media(max-width:1240px){ .layout{grid-template-columns:300px minmax(0,1fr)} .col-mid{grid-column:1/-1} }
+@media(max-width:860px){ .layout{grid-template-columns:1fr} .col-mid,.col-left,.col-right{grid-column:1/-1} }
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+.card h2{
+  font-size:.66rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);
+  margin-bottom:10px;font-weight:900;
+}
+
+/* ============ COMMANDS ============ */
+.commands{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cmd-btn{
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:9px 8px;border-radius:9px;cursor:pointer;font-size:.7rem;
+  font-weight:800;text-align:left;transition:.15s;font-family:inherit;
+}
+.cmd-btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.cmd-btn:active{transform:scale(.97)}
+.console{
+  margin-top:9px;background:rgba(0,0,0,.42);border:1px solid var(--line);border-radius:9px;
+  padding:9px;font-family:ui-monospace,Consolas,monospace;font-size:.66rem;
+  color:#5eead4;min-height:74px;max-height:170px;overflow-y:auto;line-height:1.62;
+}
+.console div{white-space:pre-wrap;word-break:break-word}
+.console .warn{color:#fca5a5}.console .good{color:#86efac}.console .gold{color:#fcd34d}
+.console::-webkit-scrollbar,.players::-webkit-scrollbar,.settings::-webkit-scrollbar{width:7px}
+.console::-webkit-scrollbar-thumb,.players::-webkit-scrollbar-thumb,.settings::-webkit-scrollbar-thumb{
+  background:var(--line);border-radius:4px;
+}
+
+/* ============ WALLET ============ */
+.wallet-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.7rem;font-weight:800;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);
+}
+.wallet-row:last-of-type{border-bottom:none}
+.wallet-row span:first-child{color:var(--muted)}
+.wallet-row span:last-child{color:var(--gold2);font-family:ui-monospace,Consolas,monospace}
+.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.mini-btn{
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:8px 6px;border-radius:8px;cursor:pointer;font-size:.66rem;
+  font-weight:800;transition:.15s;font-family:inherit;
+}
+.mini-btn:hover{border-color:var(--accent);background:var(--accent);color:#fff}
+.mini-btn.gold:hover{border-color:var(--gold);background:var(--gold);color:#141414}
+
+/* ============ CALLER ============ */
+.ball-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}
+.draw-title{font-size:.64rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.ball{
+  width:126px;height:126px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.15rem;font-weight:900;color:#141414;letter-spacing:-1px;
+  background:radial-gradient(circle at 32% 26%,#fff8de,var(--gold) 58%,#8f6600);
+  box-shadow:0 0 0 8px rgba(245,184,0,.11),0 16px 36px rgba(245,184,0,.28);
+  transition:transform .18s;
+}
+.ball.pop{animation:pop .48s cubic-bezier(.2,1.4,.5,1)}
+@keyframes pop{0%{transform:scale(.35) rotate(-32deg);opacity:.15}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.controls{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:7px;margin-bottom:9px}
+.btn{
+  border:none;border-radius:10px;padding:11px 6px;font-weight:900;font-size:.74rem;
+  cursor:pointer;color:#fff;transition:.15s;letter-spacing:.5px;font-family:inherit;
+}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.32;cursor:not-allowed}
+.btn-draw{background:linear-gradient(135deg,var(--green),#16a34a);box-shadow:0 4px 16px rgba(34,197,94,.32)}
+.btn-auto{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 16px rgba(59,130,246,.32)}
+.btn-auto.on{background:linear-gradient(135deg,var(--red),#b91c1c);box-shadow:0 4px 16px rgba(239,68,68,.36)}
+.btn-reset{background:linear-gradient(135deg,#64748b,#475569)}
+.btn-new{background:linear-gradient(135deg,var(--purple),#6d28d9);box-shadow:0 4px 16px rgba(139,92,246,.32)}
+.row-flex{display:flex;align-items:center;gap:7px;font-size:.68rem;color:var(--muted);margin-bottom:9px;font-weight:700}
+.row-flex select{
+  flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:7px 8px;border-radius:8px;font-size:.68rem;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.stats{
+  display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;
+  padding:8px 11px;font-weight:800;
+}
+.stats b{color:var(--gold2)}
+.last-calls{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;min-height:26px}
+.chip{
+  background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+  padding:3px 7px;font-size:.64rem;font-weight:900;color:var(--gold2);
+  font-family:ui-monospace,Consolas,monospace;
+}
+.chip.fresh{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141414;border-color:var(--gold)}
+
+/* ============ PLAYERS ============ */
+.players-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:8px;flex-wrap:wrap}
+.players-count{font-size:.66rem;color:var(--muted);font-weight:800}
+.players{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));
+  gap:7px;max-height:660px;overflow-y:auto;padding-right:3px;
+}
+.player{
+  background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:5px;transition:.25s;position:relative;
+}
+.player.winner{
+  border-color:var(--green);
+  box-shadow:0 0 0 2px rgba(34,197,94,.4),0 0 22px rgba(34,197,94,.4);
+  animation:glow 1.1s ease-in-out infinite alternate;
+}
+.player.full{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,184,0,.55),0 0 26px rgba(245,184,0,.55)}
+.player.out{opacity:.35;filter:grayscale(.7)}
+@keyframes glow{from{box-shadow:0 0 0 2px rgba(34,197,94,.3),0 0 10px rgba(34,197,94,.25)}
+                to{box-shadow:0 0 0 2px rgba(34,197,94,.6),0 0 26px rgba(34,197,94,.55)}}
+.p-head{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.p-avatar{
+  width:16px;height:16px;border-radius:50%;flex:0 0 16px;
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.5rem;font-weight:900;color:#fff;
+}
+.p-name{font-size:.56rem;font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-heads{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-bottom:2px}
+.p-heads span{
+  font-size:.44rem;font-weight:900;text-align:center;color:var(--gold);
+  background:rgba(0,0,0,.4);border-radius:3px;padding:1px 0;
+}
+.p-card{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.p-cell{
+  font-size:.5rem;font-weight:800;text-align:center;padding:2px 0;
+  background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.07);
+  border-radius:3px;color:#7d93b5;transition:.12s;line-height:1.3;
+}
+.p-cell.marked{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141414;border-color:var(--gold)}
+.p-cell.free{background:#334155;color:#94a3b8;font-size:.46rem}
+.p-cell.free.marked{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141414}
+.p-cell.winline{
+  background:linear-gradient(135deg,var(--green),#15803d)!important;
+  color:#fff!important;border-color:var(--green)!important;
+  box-shadow:0 0 8px rgba(34,197,94,.7);
+}
+.p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:3px}
+.p-bal{font-size:.5rem;font-weight:900;color:var(--gold2);font-family:ui-monospace,Consolas,monospace}
+.p-badge{
+  font-size:.42rem;font-weight:900;padding:1px 4px;border-radius:4px;
+  background:rgba(0,0,0,.5);color:var(--muted);white-space:nowrap;
+}
+.p-badge.win{background:var(--green);color:#04240f}
+.p-badge.full{background:var(--gold);color:#241a00}
+
+/* ============ BOARD ============ */
+.board{display:flex;flex-direction:column;gap:6px;overflow-x:auto;padding-bottom:4px}
+.board-row{display:flex;align-items:center;gap:6px;min-width:700px}
+.board-letter{
+  width:36px;height:36px;flex:0 0 36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1.05rem;color:#141414;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  box-shadow:0 0 14px rgba(245,184,0,.32);
+}
+.board-grid{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;flex:1}
+.num-cell{
+  background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  text-align:center;padding:6px 0;font-size:.68rem;font-weight:800;color:var(--muted);
+  user-select:none;transition:.22s;
+}
+.num-cell.hit{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141414;
+  border-color:var(--gold);box-shadow:0 0 14px rgba(245,184,0,.55);transform:scale(1.06);
+}
+
+/* ============ WIN OVERLAY ============ */
+.overlay{
+  position:fixed;inset:0;background:rgba(2,6,16,.86);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:99;padding:20px;
+}
+.overlay.show{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.win-box{
+  background:linear-gradient(160deg,var(--panel),rgba(0,0,0,.6));
+  border:2px solid var(--gold);border-radius:22px;padding:32px 38px;text-align:center;
+  max-width:520px;width:100%;box-shadow:0 0 70px rgba(245,184,0,.45);
+  animation:pop2 .5s cubic-bezier(.2,1.4,.5,1);
+}
+@keyframes pop2{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.win-emoji{font-size:3.6rem;margin-bottom:8px;filter:drop-shadow(0 0 20px rgba(245,184,0,.7))}
+.win-type{
+  font-size:.76rem;letter-spacing:3px;font-weight:900;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:8px;
+}
+.win-name{
+  font-size:1.7rem;font-weight:900;margin-bottom:10px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.win-prize{font-size:1.15rem;font-weight:900;color:var(--green);margin-bottom:16px}
+.win-meta{font-size:.7rem;color:var(--muted);margin-bottom:18px;line-height:1.7}
+.win-close{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141414;
+  border:none;padding:12px 30px;border-radius:11px;font-weight:900;font-size:.82rem;
+  cursor:pointer;font-family:inherit;letter-spacing:.6px;
+}
+.win-close:hover{transform:translateY(-1px)}
+
+footer{
+  text-align:center;font-size:.66rem;color:var(--muted);letter-spacing:.6px;
+  padding:14px 0 6px;opacity:.7;
+}
+</style>
+</head>
+<body class="no-wm">
+<div class="wrap">
+
+  <!-- ================= TOP BAR ================= -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo" id="logoBox">🎰</div>
+      <div style="min-width:0">
+        <h1 id="appTitle">NAGEELLE BOORANA BINGO</h1>
+        <div class="sub" id="appSub">200 Players • Live Caller • Auto Win Tracker</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="lang-selector">
+        <button class="lang-btn active" data-lang="om">Afaan Oromoo</button>
+        <button class="lang-btn" data-lang="am">አማርኛ</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button class="icon-btn" id="soundBtn" title="Sound">🔊</button>
+      <button class="icon-btn" id="settingsBtn" title="Theme &amp; Skin">⚙️</button>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div class="settings" id="settingsPanel">
+    <div class="settings-inner">
+
+      <div class="set-group">
+        <h3 id="set-brand">Channel Branding</h3>
+        <label id="lbl-channel">Channel / Game Name</label>
+        <input type="text" id="inpChannel" value="NAGEELLE BOORANA BINGO" maxlength="42">
+        <label id="lbl-tagline">Tagline</label>
+        <input type="text" id="inpTagline" value="200 Players • Live Caller • Auto Win Tracker" maxlength="60">
+        <label id="lbl-logo">Channel Logo (image)</label>
+        <input type="file" id="inpLogo" accept="image/*">
+        <div class="toggle-row">
+          <input type="checkbox" id="chkWm" checked>
+          <label for="chkWm" id="lbl-wm">Show logo watermark background</label>
+        </div>
+        <button class="mini-btn" id="clearLogo" style="margin-top:8px;width:100%">✖ Clear Logo</button>
+      </div>
+
+      <div class="set-group">
+        <h3 id="set-skin">Visual Skin / Theme</h3>
+        <div class="theme-chips" id="themeChips"></div>
+        <label id="lbl-accent">Accent Colour</label>
+        <input type="color" id="inpAccent" value="#3b82f6">
+        <label id="lbl-bgurl">Background Image URL (optional)</label>
+        <input type="text" id="inpBgUrl" placeholder="https://...">
+      </div>
+
+      <div class="set-group">
+        <h3 id="set-econ">Scoring &amp; Economy</h3>
+        <label id="lbl-bet">Bet per Player (ETB)</label>
+        <input type="number" id="inpBet" value="50" min="1" max="10000" step="10">
+        <label id="lbl-dep">Deposit / Withdraw Amount (ETB)</label>
+        <input type="number" id="inpAmount" value="10000" min="100" max="1000000" step="500">
+        <label id="lbl-mult">Prize Multipliers (Line / Corners / Full)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+          <input type="number" id="inpMLine" value="5" min="1" max="500">
+          <input type="number" id="inpMCorner" value="8" min="1" max="500">
+          <input type="number" id="inpMFull" value="50" min="1" max="2000">
+        </div>
+        <div class="toggle-row">
+          <input type="checkbox" id="chkStopFirst" checked>
+          <label for="chkStopFirst" id="lbl-stop">Stop the game on first winning card</label>
+        </div>
+      </div>
+
+      <div class="set-group">
+        <h3 id="set-data">Data</h3>
+        <button class="mini-btn" id="saveCfg" style="width:100%;margin-bottom:6px">💾 Save Settings</button>
+        <button class="mini-btn" id="loadCfg" style="width:100%;margin-bottom:6px">📂 Load Settings</button>
+        <button class="mini-btn" id="resetCfg" style="width:100%">↺ Reset to Defaults</button>
+        <div style="font-size:.62rem;color:var(--muted);margin-top:8px;line-height:1.6" id="set-hint">
+          Settings are stored locally in your browser.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= LAYOUT ================= -->
+  <div class="layout">
+
+    <!-- ---------- LEFT : COMMANDS + WALLET ---------- -->
+    <div class="col-left">
+      <div class="card">
+        <h2 id="cmdTitle">System Commands</h2>
+        <div class="commands">
+          <button class="cmd-btn" data-cmd="register">📝 /register</button>
+          <button class="cmd-btn" data-cmd="deposit">💰 /deposit</button>
+          <button class="cmd-btn" data-cmd="withdrawal">💳 /withdrawal</button>
+          <button class="cmd-btn" data-cmd="invite">🔗 /invite</button>
+          <button class="cmd-btn" data-cmd="support">📞 /support</button>
+          <button class="cmd-btn" data-cmd="newgame">🎲 /newgame</button>
+        </div>
+        <div class="console" id="console"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="walletTitle">Wallet &amp; Scoring</h2>
+        <div class="wallet-row"><span id="w-bank-l">House Bank</span><span id="w-bank">100,000</span></div>
+        <div class="wallet-row"><span id="w-pot-l">Prize Pot</span><span id="w-pot">0</span></div>
+        <div class="wallet-row"><span id="w-carry-l">Carry Over</span><span id="w-carry">0</span></div>
+        <div class="wallet-row"><span id="w-bet-l">Bet / Player</span><span id="w-bet">50</span></div>
+        <div class="wallet-row"><span id="w-players-l">Players' Total</span><span id="w-players">0</span></div>
+        <div class="wallet-row"><span id="w-round-l">Round</span><span id="w-round">0</span></div>
+        <div class="wallet-actions">
+          <button class="mini-btn gold" id="btnTopup">⬆ Top-up Players</button>
+          <button class="mini-btn" id="btnCollect">💰 Collect All</button>
+          <button class="mini-btn" id="btnDeposit">🏦 Deposit</button>
+          <button class="mini-btn" id="btnWithdraw">🏧 Withdraw</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- MIDDLE : CALLER ---------- -->
+    <div class="col-mid">
+      <div class="card">
+        <h2 id="callerTitle">Caller</h2>
+        <div class="ball-wrap">
+          <div class="draw-title" id="drawLabel">Marii Ammee (Current Draw)</div>
+          <div class="ball" id="ballDisplay">–</div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-draw" id="drawBtn">Fidi</button>
+          <button class="btn btn-auto" id="autoBtn">Ofmaa</button>
+          <button class="btn btn-reset" id="resetBtn">Irra Deebi'i</button>
+        </div>
+        <div class="controls" style="grid-template-columns:1fr">
+          <button class="btn btn-new" id="newBtn">🎲 Xumura Haaraa (New Round)</button>
+        </div>
+
+        <div class="row-flex">
+          <span id="speedLabel">Saffisa</span>
+          <select id="speedSel">
+            <option value="4000">Suuta</option>
+            <option value="2500" selected>Giddu-galeessa</option>
+            <option value="1500">Saffisaa</option>
+            <option value="800">Ariiti</option>
+          </select>
+        </div>
+
+        <div class="stats">
+          <span><span id="statDrawnL">Bahe</span>: <b id="statDrawn">0</b>/75</span>
+          <span><span id="statLeftL">Hafe</span>: <b id="statLeft">75</b></span>
+        </div>
+
+        <div class="last-calls" id="lastCalls"></div>
+      </div>
+    </div>
+
+    <!-- ---------- RIGHT : PLAYERS ---------- -->
+    <div class="card col-right">
+      <div class="players-head">
+        <h2 id="playersTitle" style="margin:0">Players (200)</h2>
+        <div class="players-count" id="playersCount">0 active • 0 in play</div>
+      </div>
+      <div class="players" id="players"></div>
+    </div>
+
+  </div>
+
+  <!-- ================= BOARD ================= -->
+  <div class="card">
+    <h2 id="boardTitle">Bingo Board — 75 Balls</h2>
+    <div class="board" id="bingoBoard"></div>
+  </div>
+
+  <footer id="footerText">Nageelle Boorana Bingo • Afaan Oromoo · አማርኛ · English</footer>
+</div>
+
+<!-- ================= WIN OVERLAY ================= -->
+<div class="overlay" id="overlay">
+  <div class="win-box">
+    <div class="win-emoji">🏆</div>
+    <div class="win-type" id="winType">BINGO</div>
+    <div class="win-name" id="winName">—</div>
+    <div class="win-prize" id="winPrize">+0 ETB</div>
+    <div class="win-meta" id="winMeta"></div>
+    <button class="win-close" id="winClose">✓ Continue</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   NAGEELLE BOORANA BINGO — 200 PLAYER ENGINE
+   ========================================================= */
+
+/* ---------- CONSTANTS ---------- */
+const LETTERS = ['B','I','N','G','O'];
+const RANGES  = { B:[1,15], I:[16,30], N:[31,45], G:[46,60], O:[61,75] };
+const MAX_BALLS = 75;
+const PLAYER_COUNT = 200;
+
+/* All 12 possible 5-in-a-row lines */
+const LINES = (function(){
+  const L = [];
+  for(let r=0;r<5;r++) L.push([[r,0],[r,1],[r,2],[r,3],[r,4]]);
+  for(let c=0;c<5;c++) L.push([[0,c],[1,c],[2,c],[3,c],[4,c]]);
+  L.push([[0,0],[1,1],[2,2],[3,3],[4,4]]);
+  L.push([[0,4],[1,3],[2,2],[3,1],[4,0]]);
+  return L;
+})();
+const CORNERS = [[0,0],[0,4],[4,0],[4,4]];
+
+/* ---------- ENGLISH NUMBER WORDS ---------- */
+const EN_ONES = ['','one','two','three','four','five','six','seven','eight','nine','ten',
+  'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const EN_TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy'];
+function enNum(n){
+  if(n < 20) return EN_ONES[n];
+  const t = Math.floor(n/10), o = n%10;
+  return EN_TENS[t] + (o ? ' ' + EN_ONES[o] : '');
+}
+
+/* ---------- SPEECH DICTIONARIES ---------- */
+const numSpeech = {
+  om: {
+    B:"Bee", I:"Ay", N:"En", G:"Jee", O:"Oo",
+    1:"tokko",2:"lama",3:"sadii",4:"afur",5:"shan",6:"ja'a",7:"torba",8:"saddet",9:"sagal",10:"kudhan",
+    11:"kudha tokko",12:"kudha lama",13:"kudha sadii",14:"kudha afur",15:"kudha shan",
+    16:"kudha ja'a",17:"kudha torba",18:"kudha saddet",19:"kudha sagal",20:"diddama",
+    21:"diddamii tokko",22:"diddamii lama",23:"diddamii sadii",24:"diddamii afur",25:"diddamii shan",
+    26:"diddamii ja'a",27:"diddamii torba",28:"diddamii saddet",29:"diddamii sagal",30:"soddoma",
+    31:"soddomii tokko",32:"soddomii lama",33:"soddomii sadii",34:"soddomii afur",35:"soddomii shan",
+    36:"soddomii ja'a",37:"soddomii torba",38:"soddomii saddet",39:"soddomii sagal",40:"afurtama",
+    41:"afurtamii tokko",42:"afurtamii lama",43:"afurtamii sadii",44:"afurtamii afur",45:"afurtamii shan",
+    46:"afurtamii ja'a",47:"afurtamii torba",48:"afurtamii saddet",49:"afurtamii sagal",50:"shantama",
+    51:"shantamii tokko",52:"shantamii lama",53:"shantamii sadii",54:"shantamii afur",55:"shantamii shan",
+    56:"shantamii ja'a",57:"shantamii torba",58:"shantamii saddet",59:"shantamii sagal",60:"jaatama",
+    61:"jaatamii tokko",62:"jaatamii lama",63:"jaatamii sadii",64:"jaatamii afur",65:"jaatamii shan",
+    66:"jaatamii ja'a",67:"jaatamii torba",68:"jaatamii saddet",69:"jaatamii sagal",70:"torbaatama",
+    71:"torbaatamii tokko",72:"torbaatamii lama",73:"torbaatamii sadii",74:"torbaatamii afur",75:"torbaatamii shan"
+  },
+  am: {
+    B:"ቢ", I:"አይ", N:"ኤን", G:"ጂ", O:"ኦ",
+    1:"አንድ",2:"ሁለት",3:"ሦስት",4:"አራት",5:"አምስት",6:"ስድስት",7:"ሰባት",8:"ስምንት",9:"ዘጠኝ",10:"አሥር",
+    11:"አሥራ አንድ",12:"አሥራ ሁለት",13:"አሥራ ሦስት",14:"አሥራ አራት",15:"አሥራ አምስት",
+    16:"አሥራ ስድስት",17:"አሥራ ሰባት",18:"አሥራ ስምንት",19:"አሥራ ዘጠኝ",20:"ሃያ",
+    21:"ሃያ አንድ",22:"ሃያ ሁለት",23:"ሃያ ሦስት",24:"ሃያ አራት",25:"ሃያ አምስት",
+    26:"ሃያ ስድስት",27:"ሃያ ሰባት",28:"ሃያ ስምንት",29:"ሃያ ዘጠኝ",30:"ሰላሳ",
+    31:"ሰላሳ አንድ",32:"ሰላሳ ሁለት",33:"ሰላሳ ሦስት",34:"ሰላሳ አራት",35:"ሰላሳ አምስት",
+    36:"ሰላሳ ስድስት",37:"ሰላሳ ሰባት",38:"ሰላሳ ስምንት",39:"ሰላሳ ዘጠኝ",40:"አርባ",
+    41:"አርባ አንድ",42:"አርባ ሁለት",43:"አርባ ሦስት",44:"አርባ አራት",45:"አርባ አምስት",
+    46:"አርባ ስድስት",47:"አርባ ሰባት",48:"አርባ ስምንት",49:"አርባ ዘጠኝ",50:"ሃምሳ",
+    51:"ሃምሳ አንድ",52:"ሃምሳ ሁለት",53:"ሃምሳ ሦስት",54:"ሃምሳ አራት",55:"ሃምሳ አምስት",
+    56:"ሃምሳ ስድስት",57:"ሃምሳ ሰባት",58:"ሃምሳ ስምንት",59:"ሃምሳ ዘጠኝ",60:"ስድሳ",
+    61:"ስድሳ አንድ",62:"ስድሳ ሁለት",63:"ስድሳ ሦስት",64:"ስድሳ አራት",65:"ስድሳ አምስት",
+    66:"ስድሳ ስድስት",67:"ስድሳ ሰባት",68:"ስድሳ ስምንት",69:"ስድሳ ዘጠኝ",70:"ሰባ",
+    71:"ሰባ አንድ",72:"ሰባ ሁለት",73:"ሰባ ሦስት",74:"ሰባ አራት",75:"ሰባ አምስት"
+  },
+  en: (function(){
+    const d = { B:"B", I:"I", N:"N", G:"G", O:"O" };
+    for(let i=1;i<=75;i++) d[i] = enNum(i);
+    return d;
+  })()
+};
+
+/* ---------- UI TRANSLATIONS ---------- */
+const i18n = {
+  om: {
+    sub:"Taphattoota 200 • Waamuu Kallattii • Ofumaan Galmee Injifannoo",
+    cmdTitle:"Ajajawwan Sirnaa", walletTitle:"Wallet & Herrega",
+    callerTitle:"Waamuu", boardTitle:"Gabatee Bingo — Kubbaa 75",
+    playersTitle:"Taphattoota (200)", drawLabel:"Marii Ammee (Current Draw)",
+    draw:"Fidi", auto:"Ofmaa", stop:"Dhaabi", reset:"Irra Deebi'i", newRound:"🎲 Xumura Haaraa (New Round)",
+    speed:"Saffisa", slow:"Suuta", normal:"Giddu-galeessa", fast:"Saffisaa", turbo:"Ariiti",
+    drawn:"Bahe", left:"Hafe",
+    ready:"> Sirni qophaayeera. Ajaja cuqaasi ykn «Fidi».",
+    exhausted:"Lakkoofsonni hundi ba'aniiru!",
+    bingo:"BINGO", full:"FULL HOUSE", corners:"KONA",
+    newRoundLog:"— Xumura haaraa jalqabame —",
+    roundDealt:"Kaardiiwwan taphattoota 200 qophaa'an.",
+    roundReset:"Gabateen qulqullaa'e. Kaardiin duraa turaa jira.",
+    winner:"Injifataa", prize:"Injifannoo", pot:"Kuusaa",
+    insufficient:"Kuusaan gahaa miti — maallaqa hafe galii godhame.",
+    topup:"Hojjettoota maallaqaan guutame.",
+    deposit:"Maallaqa baankii keessa gale.",
+    withdraw:"Maallaqa baankii keessaa bahe.",
+    sitOut:"Taphattoota maallaqa hin qabne: ",
+    setTitle:"Qindaa'ina", saved:"Qindaa'inni olkaa'ame.",
+    loaded:"Qindaa'inni fe'ame.", defaults:"Qindaa'inni jalqabaa deebi'e.",
+    cmds:{
+      register:"Maqaa fi bilbila kee galmeessi herrega haaraa uumuuf.",
+      deposit:"Karaa kaffaltii jiraniin maallaqa herrega keetti galchi.",
+      withdrawal:"Maallaqa injifatte gara herrega baankii keetti baasifadhu.",
+      invite:"Hiriyoota affeeruun liinkii kanaan bonasii argadhu.",
+      support:"Gargaarsa argachuuf garee deeggarsaa keenya qunnamaa.",
+      newgame:"Kaardiiwwan haaraa qopheessiitii xumura haaraa jalqabi."
+    }
+  },
+  am: {
+    sub:"200 ተጫዋቾች • ቀጥታ ጥሪ • ራስ-ሰር አሸናፊ መከታተያ",
+    cmdTitle:"የሲስተም ትዕዛዞች", walletTitle:"ዋሌት እና ነጥብ",
+    callerTitle:"ጥሪ", boardTitle:"የቢንጎ ሰሌዳ — 75 ኳሶች",
+    playersTitle:"ተጫዋቾች (200)", drawLabel:"የአሁኑ ዕጣ (Current Draw)",
+    draw:"ዕጣ አውጣ", auto:"ራስ-ሰር", stop:"አቁም", reset:"እንደገና ጀምር", newRound:"🎲 አዲስ ዙር",
+    speed:"ፍጥነት", slow:"ቀስ", normal:"መካከለኛ", fast:"ፈጣን", turbo:"ፈጣን በጣም",
+    drawn:"የወጡ", left:"የቀሩ",
+    ready:"> ሲስተም ዝግጁ ነው። ትዕዛዝ ወይም «ዕጣ አውጣ» ይጫኑ።",
+    exhausted:"ሁሉም ቁጥሮች ወጥተዋል!",
+    bingo:"ቢንጎ", full:"ሙሉ ቤት", corners:"ኮርነር",
+    newRoundLog:"— አዲስ ዙር ተጀመረ —",
+    roundDealt:"የ200 ተጫዋቾች ካርዶች ተዘጋጅተዋል።",
+    roundReset:"ሰሌዳው ተጠርጎ ካርዶቹ እንዳሉ ቀርተዋል።",
+    winner:"አሸናፊ", prize:"ሽልማት", pot:"ድስት",
+    insufficient:"ድስቱ አይበቃም — የቀረው ተከፍሏል።",
+    topup:"ተጫዋቾች በገንዘብ ተሞልተዋል።",
+    deposit:"ገንዘብ ወደ ባንክ ገብቷል።",
+    withdraw:"ገንዘብ ከባንክ ወጥቷል።",
+    sitOut:"ገንዘብ የሌላቸው ተጫዋቾች: ",
+    setTitle:"ቅንብሮች", saved:"ቅንብሮች ተቀምጠዋል።",
+    loaded:"ቅንብሮች ተጫኑ።", defaults:"ወደ ነባሪ ተመልሷል።",
+    cmds:{
+      register:"አዲስ አካውንት ለመፍጠር ስም እና ስልክ ቁጥር ያስመዝግቡ።",
+      deposit:"በሚገኙ የክፍያ አማራጮች ገንዘብ ወደ አካውንትዎ ያስገቡ።",
+      withdrawal:"ያሸነፉትን ገንዘብ ወደ ባንክ አካውንትዎ ያውጡ።",
+      invite:"ጓደኞችን በመጋበዝ በዚህ ሊንክ ቦነስ ያግኙ።",
+      support:"እርዳታ ለማግኘት የደንበኞች አገልግሎትን ያግኙ።",
+      newgame:"አዲስ ካርዶችን አዘጋጅቶ አዲስ ዙር ይጀምሩ።"
+    }
+  },
+  en: {
+    sub:"200 Players • Live Caller • Auto Win Tracker",
+    cmdTitle:"System Commands", walletTitle:"Wallet & Scoring",
+    callerTitle:"Caller", boardTitle:"Bingo Board — 75 Balls",
+    playersTitle:"Players (200)", drawLabel:"Current Draw",
+    draw:"Draw", auto:"Auto", stop:"Stop", reset:"Reset", newRound:"🎲 New Round",
+    speed:"Speed", slow:"Slow", normal:"Normal", fast:"Fast", turbo:"Turbo",
+    drawn:"Drawn", left:"Left",
+    ready:"> System ready. Click a command or \"Draw\".",
+    exhausted:"All 75 numbers have been drawn!",
+    bingo:"BINGO", full:"FULL HOUSE", corners:"CORNERS",
+    newRoundLog:"— New round started —",
+    roundDealt:"Cards dealt to 200 players.",
+    roundReset:"Board cleared. Same cards kept.",
+    winner:"Winner", prize:"Prize", pot:"Pot",
+    insufficient:"Pot insufficient — partial payout made.",
+    topup:"Players topped up from the house bank.",
+    deposit:"Funds deposited to the house bank.",
+    withdraw:"Funds withdrawn from the house bank.",
+    sitOut:"Players sitting out (low balance): ",
+    setTitle:"Settings", saved:"Settings saved.",
+    loaded:"Settings loaded.", defaults:"Restored to defaults.",
+    cmds:{
+      register:"Register your name and phone number to create a new account.",
+      deposit:"Deposit money into your account using available payment methods.",
+      withdrawal:"Withdraw your winnings directly to your bank account.",
+      invite:"Invite friends using your referral link to earn bonus rewards.",
+      support:"Contact our support team for any assistance or help.",
+      newgame:"Deal fresh cards and start a brand new round."
+    }
+  }
+};
+
+/* ---------- THEME PRESETS ---------- */
+const THEMES = {
+  midnight:{ name:"Midnight Gold", bg1:"#0b1220", bg2:"#1a2a4a", panel:"#141e33", panel2:"#1b2740",
+             line:"#2a3752", text:"#e8eefb", muted:"#8ba0bf", accent:"#3b82f6", accent2:"#2563eb", gold:"#f5b800" },
+  emerald:{ name:"Emerald Night", bg1:"#04140f", bg2:"#0d3327", panel:"#0c2119", panel2:"#123027",
+            line:"#1d4a3a", text:"#e6fff5", muted:"#7fbfa5", accent:"#10b981", accent2:"#059669", gold:"#fbbf24" },
+  royal:{ name:"Royal Purple", bg1:"#0d0620", bg2:"#251347", panel:"#170e2c", panel2:"#211340",
+          line:"#382362", text:"#f0e9ff", muted:"#a893d1", accent:"#8b5cf6", accent2:"#7c3aed", gold:"#fbbf24" },
+  crimson:{ name:"Crimson Fire", bg1:"#170606", bg2:"#3d1010", panel:"#1f0a0a", panel2:"#2c1010",
+            line:"#4d1c1c", text:"#ffeeee", muted:"#c99", accent:"#ef4444", accent2:"#dc2626", gold:"#fbbf24" },
+  sunrise:{ name:"Desert Sunrise", bg1:"#1a0f06", bg2:"#3d2410", panel:"#241509", panel2:"#331d0c",
+            line:"#55361a", text:"#fff3e0", muted:"#c9a06a", accent:"#f97316", accent2:"#ea580c", gold:"#fcd34d" },
+  ocean:{ name:"Deep Ocean", bg1:"#04121c", bg2:"#0b2c42", panel:"#081d2b", panel2:"#0d2839",
+          line:"#1a3d55", text:"#e0f2ff", muted:"#7fa8c4", accent:"#0ea5e9", accent2:"#0284c7", gold:"#fbbf24" },
+  light:{ name:"Daylight", bg1:"#eef2f8", bg2:"#dbe6f5", panel:"#ffffff", panel2:"#f1f5fb",
+          line:"#d3dcea", text:"#1b2740", muted:"#5c7396", accent:"#2563eb", accent2:"#1d4ed8", gold:"#d97706" }
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let currentLang = 'om';
+let players = [];
+let drawn = [];
+let pool = [];
+let numIndex = {};          // number -> [[playerIdx, r, c], ...]
+let autoTimer = null;
+let soundOn = true;
+let speedMs = 2500;
+let voices = [];
+let gameOver = false;
+let gameStarted = false;
+let pot = 0, carry = 0, bank = 100000, bet = 50;
+let roundNo = 0;
+let multiLine = 5, multiCorner = 8, multiFull = 50;
+let stopOnFirstWin = true;
+let settings = { channel:"NAGEELLE BOORANA BINGO", tagline:"200 Players • Live Caller • Auto Win Tracker",
+                 theme:"midnight", accent:"#3b82f6", logo:null, bgUrl:"", watermark:true };
+
+/* =========================================================
+   AUDIO ENGINE
+   ========================================================= */
+let audioCtx = null;
+function getCtx(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  }
+  if(audioCtx && audioCtx.state === 'suspended'){ audioCtx.resume(); }
+  return audioCtx;
+}
+function tone(freq, dur, type, vol, delay){
+  if(!soundOn) return;
+  const ctx = getCtx(); if(!ctx) return;
+  const t0 = ctx.currentTime + (delay || 0);
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.05);
+}
+function beepDraw(){ tone(720,.10,'sine',.16,0); tone(1080,.09,'sine',.10,.07); }
+function beepReset(){ tone(620,.18,'triangle',.13,0); tone(340,.25,'triangle',.11,.14); }
+function beepCmd(){ tone(523.25,.12,'sine',.12,0); tone(659.25,.14,'sine',.12,.08); }
+function beepWin(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.30,'sine',.18,i*0.13)); }
+function beepFull(){ [523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>tone(f,.36,'triangle',.19,i*0.11)); }
+
+/* ---------- SPEECH ---------- */
+function loadVoices(){
+  if('speechSynthesis' in window){ voices = window.speechSynthesis.getVoices() || []; }
+}
+loadVoices();
+if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+function pickVoice(lang){
+  if(!voices.length) loadVoices();
+  const prefs = lang === 'am' ? ['am','hy','ti']
+              : lang === 'om' ? ['om','aa','sw','en']
+              : ['en'];
+  for(const p of prefs){
+    const v = voices.find(v => (v.lang || '').toLowerCase().startsWith(p));
+    if(v) return v;
+  }
+  return null;
+}
+function speakText(text, lang, rate){
+  if(!soundOn) return;
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(lang);
+    if(v){ u.voice = v; u.lang = v.lang; }
+    else { u.lang = lang === 'am' ? 'am-ET' : lang === 'om' ? 'om-ET' : 'en-US'; }
+    u.rate = rate || 0.86;
+    u.pitch = 1; u.volume = 1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakNumber(letter, num){
+  const dict = numSpeech[currentLang] || numSpeech.en;
+  const l = dict[letter] || letter;
+  const n = dict[num] || String(num);
+  speakText(l + ", " + n, currentLang, 0.86);
+}
+
+/* =========================================================
+   CARD GENERATION
+   ========================================================= */
+function makeCard(){
+  const card = [];
+  for(let r=0;r<5;r++) card.push(new Array(5).fill(null));
+  LETTERS.forEach((L, ci) => {
+    const [lo, hi] = RANGES[L];
+    const bag = [];
+    for(let n=lo;n<=hi;n++) bag.push(n);
+    for(let i=bag.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [bag[i],bag[j]] = [bag[j],bag[i]];
+    }
+    const picks = bag.slice(0,5).sort((a,b)=>a-b);
+    for(let r=0;r<5;r++) card[r][ci] = picks[r];
+  });
+  card[2][2] = 'FREE';
+  return card;
+}
+
+/* =========================================================
+   PLAYER NAME GENERATION (200 unique)
+   ========================================================= */
+const FIRST_NAMES = [
+  'Boru','Ayantu','Chaltu','Gemechu','Lensa','Tolosa','Desta','Hana','Bekele','Maren',
+  'Abdi','Firaol','Sena','Kebede','Bontu','Galane','Tsehay','Milka','Obsa','Diribe',
+  'Guta','Kuni','Lelise','Moti','Nagaasaa','Oda','Qabale','Raga','Sifan','Tade',
+  'Ulfa','Waqjira','Yaadeta','Zewditu','Aster','Biritu','Chala','Dagne','Eba','Fayisa',
+  'Gadisa','Hawi','Ibsa','Jirenya','Kenessa','Lalise','Meti','Nimona','Oli','Qananii'
+];
+const LAST_INITIALS = ['T.','G.','M.','D.','A.','B.','K.','W.','S.','Y.','N.','J.','H.','L.','R.','F.','O.','Q.','C.','Z.'];
+
+function makePlayerNames(count){
+  const names = [];
+  const used = new Set();
+  let i = 0;
+  while(names.length < count){
+    const f = FIRST_NAMES[i % FIRST_NAMES.length];
+    const l = LAST_INITIALS[(i * 7 + Math.floor(i / FIRST_NAMES.length)) % LAST_INITIALS.length];
+    let name = f + ' ' + l;
+    if(used.has(name)){
+      let k = 2;
+      while(used.has(f + ' ' + l.replace('.','') + k)) k++;
+      name = f + ' ' + l.replace('.','') + k;
+    }
+    used.add(name);
+    names.push(name);
+    i++;
+  }
+  return names;
+}
+
+/* =========================================================
+   BUILD BOARD
+   ========================================================= */
+function buildBoard(){
+  const board = document.getElementById('bingoBoard');
+  board.innerHTML = '';
+  LETTERS.forEach((letter, i) => {
+    const row = document.createElement('div');
+    row.className = 'board-row';
+
+    const head = document.createElement('div');
+    head.className = 'board-letter';
+    head.textContent = letter;
+    row.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'board-grid';
+    const start = i * 15 + 1;
+    for(let n = start; n < start + 15; n++){
+      const cell = document.createElement('div');
+      cell.className = 'num-cell';
+      cell.id = 'bcell-' + n;
+      cell.textContent = n;
+      grid.appendChild(cell);
+    }
+    row.appendChild(grid);
+    board.appendChild(row);
+  });
+}
+
+/* =========================================================
+   BUILD PLAYERS  (200 cards)
+   ========================================================= */
+function buildPlayers(){
+  const wrap = document.getElementById('players');
+  let html = '';
+
+  players.forEach((p, i) => {
+    html += '<div class="player" id="pl-' + i + '">';
+    html += '<div class="p-head"><div class="p-avatar">' + p.name.charAt(0) + '</div>' +
+            '<div class="p-name">' + p.name + '</div></div>';
+    html += '<div class="p-heads"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>';
+    html += '<div class="p-card">';
+    for(let r=0;r<5;r++){
+      for(let c=0;c<5;c++){
+        const v = p.card[r][c];
+        if(v === 'FREE'){
+          html += '<div class="p-cell free marked">★</div>';
+        } else {
+          html += '<div class="p-cell">' + v + '</div>';
+        }
+      }
+    }
+    html += '</div>';
+    html += '<div class="p-foot"><span class="p-bal" id="bal-' + i + '">' + p.balance.toLocaleString() + '</span>' +
+            '<span class="p-badge" id="bdg-' + i + '">—</span></div>';
+    html += '</div>';
+  });
+
+  wrap.innerHTML = html;
+
+  /* Cache element references */
+  players.forEach((p, i) => {
+    const cardEl = document.querySelector('#pl-' + i + ' .p-card');
+    const cells = cardEl.querySelectorAll('.p-cell');
+    let k = 0;
+    p.cellEl = [];
+    for(let r=0;r<5;r++){
+      p.cellEl.push([]);
+      for(let c=0;c<5;c++){ p.cellEl[r].push(cells[k++]); }
+    }
+    p.el = document.getElementById('pl-' + i);
+    p.balEl = document.getElementById('bal-' + i);
+    p.bdgEl = document.getElementById('bdg-' + i);
+    /* restore visual state */
+    if(p.won){
+      p.el.classList.add('winner');
+      p.bdgEl.className = 'p-badge win';
+      p.bdgEl.textContent = p.winType === 'full' ? 'FULL' : (p.winType === 'corners' ? 'CORN' : 'BINGO');
+    }
+    if(p.isFull){
+      p.el.classList.add('full');
+      p.bdgEl.className = 'p-badge full';
+      p.bdgEl.textContent = 'FULL';
+    }
+    if(p.sitOut) p.el.classList.add('out');
+  });
+
+  rebuildIndex();
+  updatePlayersCount();
+}
+
+/* Build number -> cell lookup for fast marking */
+function rebuildIndex(){
+  numIndex = {};
+  players.forEach((p, i) => {
+    for(let r=0;r<5;r++){
+      for(let c=0;c<5;c++){
+        const v = p.card[r][c];
+        if(v === 'FREE') continue;
+        if(!numIndex[v]) numIndex[v] = [];
+        numIndex[v].push([i, r, c]);
+      }
+    }
+  });
+}
+
+/* =========================================================
+   PLAYER INITIALISATION
+   ========================================================= */
+function initPlayers(){
+  const names = makePlayerNames(PLAYER_COUNT);
+  players = names.map((name, id) => ({
+    id, name,
+    card: makeCard(),
+    mark: Array.from({length:5}, () => new Array(5).fill(false)),
+    cellEl: [],
+    el: null, balEl: null, bdgEl: null,
+    wonLines: new Set(),
+    won: false,
+    isFull: false,
+    winType: null,
+    sitOut: false,
+    balance: 2000
+  }));
+  players.forEach(p => { p.mark[2][2] = true; });
+}
+
+/* =========================================================
+   LOG
+   ========================================================= */
+function log(msg, cls){
+  const c = document.getElementById('console');
+  const line = document.createElement('div');
+  if(cls) line.className = cls;
+  line.textContent = msg;
+  c.appendChild(line);
+  c.scrollTop = c.scrollHeight;
+  while(c.childNodes.length > 150) c.removeChild(c.firstChild);
+}
+
+/* =========================================================
+   WALLET
+   ========================================================= */
+function fmt(n){ return Math.round(n).toLocaleString(); }
+
+function updateWallet(){
+  const totalPlayers = players.reduce((s,p) => s + p.balance, 0);
+  document.getElementById('w-bank').textContent    = fmt(bank);
+  document.getElementById('w-pot').textContent     = fmt(pot);
+  document.getElementById('w-carry').textContent   = fmt(carry);
+  document.getElementById('w-bet').textContent     = fmt(bet);
+  document.getElementById('w-players').textContent = fmt(totalPlayers);
+  document.getElementById('w-round').textContent   = roundNo;
+}
+
+function updateBalanceDisplay(i){
+  const p = players[i];
+  if(p.balEl) p.balEl.textContent = p.balance.toLocaleString();
+}
+
+function updatePlayersCount(){
+  const inPlay = players.filter(p => !p.sitOut).length;
+  const won = players.filter(p => p.won).length;
+  document.getElementById('playersCount').textContent =
+    inPlay + ' in play • ' + won + ' winner' + (won === 1 ? '' : 's');
+}
+
+/* =========================================================
+   ROUND MANAGEMENT
+   ========================================================= */
+function clearBoardVisual(){
+  for(let n=1;n<=MAX_BALLS;n++){
+    const c = document.getElementById('bcell-' + n);
+    if(c) c.classList.remove('hit');
+  }
+  document.getElementById('ballDisplay').textContent = '–';
+  document.getElementById('ballDisplay').classList.remove('pop');
+  document.getElementById('lastCalls').innerHTML = '';
+}
+
+function resetMarks(){
+  players.forEach(p => {
+    for(let r=0;r<5;r++){
+      for(let c=0;c<5;c++){
+        const free = (r === 2 && c === 2);
+        p.mark[r][c] = free;
+        if(!free && p.cellEl[r] && p.cellEl[r][c]){
+          p.cellEl[r][c].classList.remove('marked','winline');
+        }
+      }
+    }
+    p.wonLines.clear();
+    p.won = false;
+    p.isFull = false;
+    p.winType = null;
+    if(p.el){
+      p.el.classList.remove('winner','full');
+      p.bdgEl.className = 'p-badge';
+      p.bdgEl.textContent = '—';
+    }
+  });
+}
+
+/* New round: collect bets, deal fresh cards, reset board */
+function newRound(){
+  stopAuto();
+  gameOver = false;
+  gameStarted = true;
+  roundNo++;
+
+  drawn = [];
+  pool = [];
+  for(let n=1;n<=MAX_BALLS;n++) pool.push(n);
+
+  /* Deal fresh cards */
+  players.forEach(p => {
+    p.card = makeCard();
+    p.mark = Array.from({length:5}, () => new Array(5).fill(false));
+    p.mark[2][2] = true;
+    p.wonLines = new Set();
+    p.won = false;
+    p.isFull = false;
+    p.winType = null;
+    p.sitOut = false;
+  });
+
+  /* Collect bets */
+  let collected = 0, sittingOut = 0;
+  players.forEach(p => {
+    if(p.balance >= bet){
+      p.balance -= bet;
+      collected += bet;
+    } else {
+      p.sitOut = true;
+      sittingOut++;
+    }
+  });
+
+  pot = carry + collected;
+  carry = 0;
+
+  clearBoardVisual();
+  buildPlayers();
+  resetMarks();
+  updateWallet();
+  document.getElementById('drawBtn').disabled = false;
+  updateStats();
+
+  log(i18n[currentLang].newRoundLog, 'gold');
+  log(i18n[currentLang].roundDealt);
+  if(sittingOut > 0) log(i18n[currentLang].sitOut + sittingOut, 'warn');
+  log('💰 Pot: ' + fmt(pot) + ' ETB  •  Bank: ' + fmt(bank) + ' ETB', 'gold');
+}
+
+/* Reset board only — keep cards & balances */
+function resetBoard(){
+  stopAuto();
+  gameOver = false;
+  drawn = [];
+  pool = [];
+  for(let n=1;n<=MAX_BALLS;n++) pool.push(n);
+
+  clearBoardVisual();
+  resetMarks();
+  document.getElementById('drawBtn').disabled = false;
+  updateStats();
+  beepReset();
+  log(i18n[currentLang].roundReset, 'gold');
+}
+
+/* =========================================================
+   DRAW A BALL
+   ========================================================= */
+function getLetter(n){
+  if(n <= 15) return 'B';
+  if(n <= 30) return 'I';
+  if(n <= 45) return 'N';
+  if(n <= 60) return 'G';
+  return 'O';
+}
+
+function drawBall(){
+  if(gameOver){
+    stopAuto();
+    return;
+  }
+  if(pool.length === 0){
+    stopAuto();
+    endRound();
+    return;
+  }
+
+  const idx = Math.floor(Math.random() * pool.length);
+  const num = pool.splice(idx, 1)[0];
+  drawn.push(num);
+  const letter = getLetter(num);
+
+  /* Central board */
+  const bc = document.getElementById('bcell-' + num);
+  if(bc) bc.classList.add('hit');
+
+  /* Ball display */
+  const ball = document.getElementById('ballDisplay');
+  ball.textContent = letter + '-' + num;
+  ball.classList.remove('pop');
+  void ball.offsetWidth;
+  ball.classList.add('pop');
+
+  /* Sound */
+  beepDraw();
+  speakNumber(letter, num);
+
+  /* Last calls strip */
+  renderLastCalls();
+
+  /* Mark all player cards */
+  const touched = markNumber(num);
+
+  /* Check wins only for touched players */
+  for(const pi of touched){
+    const p = players[pi];
+    const w = checkPlayerWin(p);
+    if(w){
+      declareWin(p, w);
+      if(stopOnFirstWin) break;
+    }
+  }
+
+  updateStats();
+
+  if(pool.length === 0 && !gameOver){
+    stopAuto();
+    endRound();
+  }
+}
+
+function markNumber(num){
+  const list = numIndex[num];
+  if(!list) return [];
+  const touched = new Set();
+  for(let k=0;k<list.length;k++){
+    const [i, r, c] = list[k];
+    const p = players[i];
+    if(p.mark[r][c]) continue;
+    p.mark[r][c] = true;
+    p.cellEl[r][c].classList.add('marked');
+    touched.add(i);
+  }
+  return Array.from(touched);
+}
+
+/* =========================================================
+   AUTOMATIC WIN TRACKER
+   ========================================================= */
+function checkPlayerWin(p){
+  /* 1 — Full house (highest priority) */
+  let all = true;
+  for(let r=0;r<5 && all;r++){
+    for(let c=0;c<5;c++){
+      if(!p.mark[r][c]){ all = false; break; }
+    }
+  }
+  if(all) return { type:'full', lines: LINES.slice() };
+
+  /* 2 — Four corners */
+  const cornersOk = CORNERS.every(([r,c]) => p.mark[r][c]);
+  if(cornersOk) return { type:'corners', corners: CORNERS };
+
+  /* 3 — Any 5-in-a-row line */
+  const hitLines = [];
+  for(let i=0;i<LINES.length;i++){
+    const L = LINES[i];
+    if(L.every(([r,c]) => p.mark[r][c])) hitLines.push(i);
+  }
+  if(hitLines.length) return { type:'line', lines: hitLines };
+
+  return null;
+}
+
+function declareWin(p, w){
+  gameOver = true;
+  stopAuto();
+  p.won = true;
+  p.winType = w.type;
+
+  /* Prize calculation */
+  let mult = multiLine, label = i18n[currentLang].bingo, emoji = '🎉';
+  if(w.type === 'full'){ mult = multiFull; label = i18n[currentLang].full; emoji = '👑'; }
+  else if(w.type === 'corners'){ mult = multiCorner; label = i18n[currentLang].corners; emoji = '🔥'; }
+
+  const wanted = bet * mult;
+  const paid = Math.min(wanted, pot);
+  pot -= paid;
+  p.balance += paid;
+
+  /* Visual highlight */
+  p.el.classList.add('winner');
+  p.bdgEl.className = 'p-badge win';
+  p.bdgEl.textContent = w.type === 'full' ? 'FULL' : (w.type === 'corners' ? 'CORN' : 'BINGO');
+  if(w.type === 'full') p.el.classList.add('full');
+
+  if(w.type === 'line' && w.lines){
+    w.lines.forEach(li => {
+      LINES[li].forEach(([r,c]) => {
+        if(p.cellEl[r][c]) p.cellEl[r][c].classList.add('winline');
+      });
+    });
+  }
+  if(w.type === 'corners'){
+    CORNERS.forEach(([r,c]) => {
+      if(p.cellEl[r][c]) p.cellEl[r][c].classList.add('winline');
+    });
+  }
+  if(w.type === 'full'){
+    for(let r=0;r<5;r++) for(let c=0;c<5;c++){
+      if(p.cellEl[r][c]) p.cellEl[r][c].classList.add('winline');
+    }
+  }
+
+  updateBalanceDisplay(p.id);
+  updatePlayersCount();
+  updateWallet();
+
+  /* Sound + voice */
+  if(w.type === 'full') beepFull(); else beepWin();
+  speakText(label + '! ' + p.name + '. ' + i18n[currentLang].prize + ' ' + Math.round(paid) + ' ETB.',
+            currentLang, 0.88);
+
+  /* Log */
+  log('🏆 ' + label + ' — ' + p.name, 'good');
+  log('   ' + i18n[currentLang].prize + ': ' + fmt(paid) + ' ETB  (pot left: ' + fmt(pot) + ')', 'gold');
+  if(paid < wanted) log('   ' + i18n[currentLang].insufficient, 'warn');
+
+  /* Overlay */
+  showWinnerOverlay(p, label, paid, w.type, emoji);
+
+  document.getElementById('drawBtn').disabled = true;
+
+  /* Scroll winner into view */
+  try{ p.el.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+}
+
+function endRound(){
+  if(pot > 0){
+    carry = pot;
+    log('📦 Pot carried over to next round: ' + fmt(carry) + ' ETB', 'gold');
+    pot = 0;
+  }
+  updateWallet();
+  document.getElementById('drawBtn').disabled = true;
+  log(i18n[currentLang].exhausted, 'warn');
+  speakText(i18n[currentLang].exhausted, currentLang, 0.9);
+}
+
+/* =========================================================
+   WIN OVERLAY
+   ========================================================= */
+function showWinnerOverlay(p, label, prize, type, emoji){
+  document.getElementById('winType').textContent = label;
+  document.getElementById('winName').textContent = p.name;
+  document.getElementById('winPrize').textContent = '+' + fmt(prize) + ' ETB';
+  document.getElementById('winMeta').innerHTML =
+    'Bet: ' + fmt(bet) + ' ETB &nbsp;•&nbsp; Multiplier: ×' + (type === 'full' ? multiFull : type === 'corners' ? multiCorner : multiLine) +
+    '<br>Round #' + roundNo + ' &nbsp;•&nbsp; Ball ' + drawn.length + '/75' +
+    '<br>New balance: <b style="color:var(--gold2)">' + fmt(p.balance) + ' ETB</b>';
+  const box = document.querySelector('.win-box .win-emoji');
+  box.textContent = emoji;
+  document.getElementById('overlay').classList.add('show');
+}
+
+document.getElementById('winClose').addEventListener('click', () => {
+  document.getElementById('overlay').classList.remove('show');
+});
+
+/* =========================================================
+   STATS / LAST CALLS
+   ========================================================= */
+function updateStats(){
+  document.getElementById('statDrawn').textContent = drawn.length;
+  document.getElementById('statLeft').textContent = pool.length;
+}
+
+function renderLastCalls(){
+  const wrap = document.getElementById('lastCalls');
+  const last = drawn.slice(-8);
+  wrap.innerHTML = '';
+  last.forEach((n, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (i === last.length - 1 ? ' fresh' : '');
+    chip.textContent = getLetter(n) + '-' + n;
+    wrap.appendChild(chip);
+  });
+}
+
+/* =========================================================
+   AUTO DRAW
+   ========================================================= */
+function startAuto(){
+  if(autoTimer || gameOver) return;
+  const btn = document.getElementById('autoBtn');
+  btn.classList.add('on');
+  btn.textContent = i18n[currentLang].stop;
+  autoTimer = setInterval(() => {
+    if(pool.length === 0 || gameOver){ stopAuto(); return; }
+    drawBall();
+  }, speedMs);
+}
+function stopAuto(){
+  if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+  const btn = document.getElementById('autoBtn');
+  if(btn){
+    btn.classList.remove('on');
+    btn.textContent = i18n[currentLang].auto;
+  }
+}
+function toggleAuto(){
+  if(autoTimer) stopAuto(); else startAuto();
+}
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+function applyLang(lang){
+  currentLang = lang;
+  const t = i18n[lang];
+
+  document.getElementById('appSub').textContent          = settings.tagline || t.sub;
+  document.getElementById('cmdTitle').textContent        = t.cmdTitle;
+  document.getElementById('walletTitle').textContent     = t.walletTitle;
+  document.getElementById('callerTitle').textContent     = t.callerTitle;
+  document.getElementById('boardTitle').textContent      = t.boardTitle;
+  document.getElementById('playersTitle').textContent    = t.playersTitle;
+  document.getElementById('drawLabel').textContent       = t.drawLabel;
+  document.getElementById('drawBtn').textContent         = t.draw;
+  document.getElementById('resetBtn').textContent        = t.reset;
+  document.getElementById('newBtn').textContent          = t.newRound;
+  document.getElementById('speedLabel').textContent      = t.speed;
+  document.getElementById('statDrawnL').textContent      = t.drawn;
+  document.getElementById('statLeftL').textContent       = t.left;
+
+  const sel = document.getElementById('speedSel');
+  sel.options[0].textContent = t.slow;
+  sel.options[1].textContent = t.normal;
+  sel.options[2].textContent = t.fast;
+  sel.options[3].textContent = t.turbo;
+
+  const autoBtn = document.getElementById('autoBtn');
+  autoBtn.textContent = autoTimer ? t.stop : t.auto;
+
+  document.getElementById('w-bank-l').textContent    = lang === 'am' ? 'የቤት ባንክ' : lang === 'en' ? 'House Bank' : 'Baankii Manaa';
+  document.getElementById('w-pot-l').textContent     = lang === 'am' ? 'ድስት' : lang === 'en' ? 'Prize Pot' : 'Kuusaa Injifannoo';
+  document.getElementById('w-carry-l').textContent   = lang === 'am' ? 'የተላለፈ' : lang === 'en' ? 'Carry Over' : 'Darbii';
+  document.getElementById('w-bet-l').textContent     = lang === 'am' ? 'ውርርድ/ተጫዋች' : lang === 'en' ? 'Bet / Player' : 'Waraqaa / Taphattoota';
+  document.getElementById('w-players-l').textContent = lang === 'am' ? 'የተጫዋቾች ጠቅላላ' : lang === 'en' ? "Players' Total" : 'Waliigala Taphattoota';
+  document.getElementById('w-round-l').textContent   = lang === 'am' ? 'ዙር' : lang === 'en' ? 'Round' : 'Xumura';
+
+  document.getElementById('lbl-channel').textContent = lang === 'am' ? 'የቻናል ስም' : lang === 'en' ? 'Channel / Game Name' : 'Maqaa Chaanaalii';
+  document.getElementById('lbl-tagline').textContent = lang === 'am' ? 'መለያ ጽሑፍ' : lang === 'en' ? 'Tagline' : 'Barruu Gabaabaa';
+  document.getElementById('lbl-logo').textContent    = lang === 'am' ? 'የቻናል አርማ' : lang === 'en' ? 'Channel Logo (image)' : 'Loogoo Chaanaalii';
+  document.getElementById('lbl-wm').textContent      = lang === 'am' ? 'አርማ በዳራ ላይ አሳይ' : lang === 'en' ? 'Show logo watermark background' : 'Loogoo duubbee agarsiisi';
+  document.getElementById('set-brand').textContent   = lang === 'am' ? 'የቻናል ማስተዋወቂያ' : lang === 'en' ? 'Channel Branding' : 'Beeksisa Chaanaalii';
+  document.getElementById('set-skin').textContent    = lang === 'am' ? 'የእይታ ቅጥ' : lang === 'en' ? 'Visual Skin / Theme' : 'Bifa Mul\'ataa';
+  document.getElementById('set-econ').textContent    = lang === 'am' ? 'ነጥብና ኢኮኖሚ' : lang === 'en' ? 'Scoring & Economy' : 'Qabiyyee fi Diinagdee';
+  document.getElementById('set-data').textContent    = lang === 'am' ? 'ዳታ' : lang === 'en' ? 'Data' : 'Daataa';
+  document.getElementById('lbl-accent').textContent  = lang === 'am' ? 'የዋና ቀለም' : lang === 'en' ? 'Accent Colour' : 'Halluu Ijoo';
+  document.getElementById('lbl-bgurl').textContent   = lang === 'am' ? 'የዳራ ምስል URL' : lang === 'en' ? 'Background Image URL (optional)' : 'URL Suuraa Duubaa';
+  document.getElementById('lbl-bet').textContent     = lang === 'am' ? 'ውርርድ በተጫዋች' : lang === 'en' ? 'Bet per Player (ETB)' : 'Waraqaa Taphattootaa (ETB)';
+  document.getElementById('lbl-dep').textContent     = lang === 'am' ? 'የገቢ/ወጪ መጠን' : lang === 'en' ? 'Deposit / Withdraw Amount (ETB)' : 'Maallaqa Galii/Baasii (ETB)';
+  document.getElementById('lbl-mult').textContent    = lang === 'am' ? 'የሽልማት ብዜቶች' : lang === 'en' ? 'Prize Multipliers (Line / Corners / Full)' : 'Baay\'ina Injifannoo';
+  document.getElementById('lbl-stop').textContent    = lang === 'am' ? 'በመጀመሪያ አሸናፊ ላይ አቁም' : lang === 'en' ? 'Stop the game on first winning card' : 'Injifataa jalqabaa irratti dhaabi';
+  document.getElementById('set-hint').textContent    = lang === 'am' ? 'ቅንብሮች በአሳሹ ውስጥ ይቀመጣሉ።' : lang === 'en' ? 'Settings are stored locally in your browser.' : 'Qindaa\'inni browser keessatti kuufama.';
+
+  document.getElementById('btnTopup').textContent    = lang === 'am' ? '⬆ ተጫዋቾችን ሙላ' : lang === 'en' ? '⬆ Top-up Players' : '⬆ Taphattoota Guuti';
+  document.getElementById('btnCollect').textContent  = lang === 'am' ? '💰 ሁሉንም ሰብስብ' : lang === 'en' ? '💰 Collect All' : '💰 Hunda Walitti Qabi';
+  document.getElementById('btnDeposit').textContent  = lang === 'am' ? '🏦 ገቢ' : lang === 'en' ? '🏦 Deposit' : '🏦 Galii';
+  document.getElementById('btnWithdraw').textContent = lang === 'am' ? '🏧 ወጪ' : lang === 'en' ? '🏧 Withdraw' : '🏧 Baasii';
+
+  document.getElementById('footerText').textContent = (settings.channel || 'Nageelle Boorana Bingo') + ' • Afaan Oromoo · አማርኛ · English';
+
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
+
+/* =========================================================
+   COMMANDS
+   ========================================================= */
+function triggerCommand(cmd){
+  const t = i18n[currentLang];
+  beepCmd();
+
+  if(cmd === 'newgame'){
+    newRound();
+    return;
+  }
+
+  if(cmd === 'deposit'){
+    const amt = getAmount();
+    bank += amt;
+    updateWallet();
+    log('> [/DEPOSIT]: ' + t.cmds.deposit + '  (+' + fmt(amt) + ' ETB)', 'good');
+    log('   ' + (currentLang === 'en' ? 'House bank' : currentLang === 'am' ? 'የቤት ባንክ' : 'Baankii manaa') + ': ' + fmt(bank) + ' ETB', 'gold');
+    return;
+  }
+
+  if(cmd === 'withdrawal'){
+    const amt = Math.min(getAmount(), bank);
+    bank -= amt;
+    updateWallet();
+    log('> [/WITHDRAWAL]: ' + t.cmds.withdrawal + '  (−' + fmt(amt) + ' ETB)', 'good');
+    log('   ' + (currentLang === 'en' ? 'House bank' : currentLang === 'am' ? 'የቤት ባንክ' : 'Baankii manaa') + ': ' + fmt(bank) + ' ETB', 'gold');
+    return;
+  }
+
+  const text = t.cmds[cmd] || '';
+  log('> [' + cmd.toUpperCase() + ']: ' + text, 'good');
+}
+
+function getAmount(){
+  const el = document.getElementById('inpAmount');
+  let v = parseInt(el.value, 10);
+  if(isNaN(v) || v < 100) v = 10000;
+  return v;
+}
+
+/* =========================================================
+   WALLET ACTIONS
+   ========================================================= */
+function topUpPlayers(){
+  const perPlayer = bet * 10;
+  let given = 0, count = 0;
+  for(const p of players){
+    if(bank < perPlayer) break;
+    if(p.balance < perPlayer){
+      bank -= perPlayer;
+      p.balance += perPlayer;
+      given += perPlayer;
+      count++;
+      updateBalanceDisplay(p.id);
+    }
+  }
+  updateWallet();
+  beepCmd();
+  log('⬆ ' + i18n[currentLang].topup + '  (+' + fmt(perPlayer) + ' × ' + count + ' = ' + fmt(given) + ' ETB)', 'good');
+}
+
+function collectAll(){
+  let total = 0;
+  players.forEach(p => { total += p.balance; p.balance = 0; updateBalanceDisplay(p.id); });
+  bank += total;
+  updateWallet();
+  beepCmd();
+  log('💰 ' + (currentLang === 'en' ? 'Collected from all players: ' : currentLang === 'am' ? 'ከተጫዋቾች የተሰበሰበ: ' : 'Taphattoota irraa walitti qabame: ') + fmt(total) + ' ETB', 'gold');
+}
+
+/* =========================================================
+   THEME ENGINE
+   ========================================================= */
+function applyTheme(key, customAccent){
+  const th = THEMES[key] || THEMES.midnight;
+  const root = document.documentElement.style;
+  root.setProperty('--bg1', th.bg1);
+  root.setProperty('--bg2', th.bg2);
+  root.setProperty('--panel', th.panel);
+  root.setProperty('--panel2', th.panel2);
+  root.setProperty('--line', th.line);
+  root.setProperty('--text', th.text);
+  root.setProperty('--muted', th.muted);
+  root.setProperty('--gold', th.gold);
+  root.setProperty('--gold2', lighten(th.gold, 22));
+  const acc = customAccent || th.accent;
+  root.setProperty('--accent', acc);
+  root.setProperty('--accent2', darken(acc, 14));
+
+  document.querySelectorAll('.theme-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.theme === key);
+  });
+}
+
+function hexToRgb(h){
+  h = h.replace('#','');
+  if(h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16);
+  return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };
+}
+function lighten(hex, amt){
+  const {r,g,b} = hexToRgb(hex);
+  return '#' + [r,g,b].map(v => Math.min(255, v + amt).toString(16).padStart(2,'0')).join('');
+}
+function darken(hex, amt){
+  const {r,g,b} = hexToRgb(hex);
+  return '#' + [r,g,b].map(v => Math.max(0, v - amt).toString(16).padStart(2,'0')).join('');
+}
+
+function buildThemeChips(){
+  const wrap = document.getElementById('themeChips');
+  wrap.innerHTML = '';
+  Object.keys(THEMES).forEach(k => {
+    const th = THEMES[k];
+    const chip = document.createElement('button');
+    chip.className = 'theme-chip';
+    chip.dataset.theme = k;
+    chip.textContent = th.name;
+    chip.style.background = 'linear-gradient(135deg,' + th.accent + ',' + th.gold + ')';
+    chip.style.color = k === 'light' ? '#1b2740' : '#fff';
+    chip.addEventListener('click', () => {
+      settings.theme = k;
+      applyTheme(k, settings.accent === THEMES[k].accent ? null : settings.accent);
+      document.getElementById('inpAccent').value = THEMES[k].accent;
+      settings.accent = THEMES[k].accent;
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+/* =========================================================
+   BRANDING
+   ========================================================= */
+function applyBranding(){
+  document.getElementById('appTitle').textContent = settings.channel || 'NAGEELLE BOORANA BINGO';
+  document.getElementById('appSub').textContent   = settings.tagline || i18n[currentLang].sub;
+  document.title = '🎰 ' + (settings.channel || 'Nageelle Boorana Bingo');
+
+  const box = document.getElementById('logoBox');
+  if(settings.logo){
+    box.innerHTML = '<img src="' + settings.logo + '" alt="logo">';
+  } else {
+    box.textContent = '🎰';
+  }
+
+  /* Watermark */
+  if(settings.logo && settings.watermark){
+    document.documentElement.style.setProperty('--wm', 'url(' + settings.logo + ')');
+    document.body.classList.remove('no-wm');
+  } else if(settings.bgUrl && settings.watermark){
+    document.documentElement.style.setProperty('--wm', 'url(' + settings.bgUrl + ')');
+    document.body.classList.remove('no-wm');
+  } else {
+    document.documentElement.style.setProperty('--wm', 'none');
+    document.body.classList.add('no-wm');
+  }
+
+  document.getElementById('footerText').textContent =
+    (settings.channel || 'Nageelle Boorana Bingo') + ' • Afaan Oromoo · አማርኛ · English';
+}
+
+/* =========================================================
+   PERSISTENCE
+   ========================================================= */
+function saveSettings(){
+  try{
+    localStorage.setItem('nbb_settings_v2', JSON.stringify(settings));
+    log('💾 ' + i18n[currentLang].saved, 'good');
+  }catch(e){ log('⚠ Storage unavailable', 'warn'); }
+}
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem('nbb_settings_v2');
+    if(!raw) return false;
+    const s = JSON.parse(raw);
+    settings = Object.assign(settings, s);
+    return true;
+  }catch(e){ return false; }
+}
+function pushSettingsToUI(){
+  document.getElementById('inpChannel').value = settings.channel || '';
+  document.getElementById('inpTagline').value = settings.tagline || '';
+  document.getElementById('inpAccent').value  = settings.accent || '#3b82f6';
+  document.getElementById('inpBgUrl').value   = settings.bgUrl || '';
+  document.getElementById('chkWm').checked    = !!settings.watermark;
+  document.getElementById('inpBet').value     = bet;
+  document.getElementById('inpMLine').value   = multiLine;
+  document.getElementById('inpMCorner').value = multiCorner;
+  document.getElementById('inpMFull').value   = multiFull;
+  document.getElementById('chkStopFirst').checked = stopOnFirstWin;
+}
+function pullSettingsFromUI(){
+  settings.channel   = document.getElementById('inpChannel').value.trim() || 'NAGEELLE BOORANA BINGO';
+  settings.tagline   = document.getElementById('inpTagline').value.trim();
+  settings.accent    = document.getElementById('inpAccent').value;
+  settings.bgUrl     = document.getElementById('inpBgUrl').value.trim();
+  settings.watermark = document.getElementById('chkWm').checked;
+
+  const b = parseInt(document.getElementById('inpBet').value, 10);
+  if(!isNaN(b) && b > 0) bet = b;
+  const ml = parseInt(document.getElementById('inpMLine').value, 10);
+  const mc = parseInt(document.getElementById('inpMCorner').value, 10);
+  const mf = parseInt(document.getElementById('inpMFull').value, 10);
+  if(!isNaN(ml)) multiLine = ml;
+  if(!isNaN(mc)) multiCorner = mc;
+  if(!isNaN(mf)) multiFull = mf;
+  stopOnFirstWin = document.getElementById('chkStopFirst').checked;
+
+  applyTheme(settings.theme, settings.accent);
+  applyBranding();
+  updateWallet();
+}
+
+/* =========================================================
+   EVENT WIRING
+   ========================================================= */
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => { applyLang(btn.dataset.lang); });
+});
+
+document.querySelectorAll('.cmd-btn').forEach(btn => {
+  btn.addEventListener('click', () => triggerCommand(btn.dataset.cmd));
+});
+
+document.getElementById('drawBtn').addEventListener('click', drawBall);
+document.getElementById('autoBtn').addEventListener('click', toggleAuto);
+document.getElementById('resetBtn').addEventListener('click', resetBoard);
+document.getElementById('newBtn').addEventListener('click', newRound);
+
+document.getElementById('speedSel').addEventListener('change', (e) => {
+  speedMs = parseInt(e.target.value, 10);
+  if(autoTimer){ stopAuto(); startAuto(); }
+});
+
+document.getElementById('soundBtn').addEventListener('click', (e) => {
+  soundOn = !soundOn;
+  e.target.textContent = soundOn ? '🔊' : '🔇';
+  e.target.classList.toggle('off', !soundOn);
+  if(!soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+document.getElementById('settingsBtn').addEventListener('click', () => {
+  document.getElementById('settingsPanel').classList.toggle('open');
+});
+
+document.getElementById('btnTopup').addEventListener('click', topUpPlayers);
+document.getElementById('btnCollect').addEventListener('click', collectAll);
+document.getElementById('btnDeposit').addEventListener('click', () => triggerCommand('deposit'));
+document.getElementById('btnWithdraw').addEventListener('click', () => triggerCommand('withdrawal'));
+
+/* Branding inputs */
+document.getElementById('inpChannel').addEventListener('input', (e) => {
+  settings.channel = e.target.value;
+  applyBranding();
+});
+document.getElementById('inpTagline').addEventListener('input', (e) => {
+  settings.tagline = e.target.value;
+  applyBranding();
+});
+document.getElementById('inpAccent').addEventListener('input', (e) => {
+  settings.accent = e.target.value;
+  applyTheme(settings.theme, settings.accent);
+});
+document.getElementById('inpBgUrl').addEventListener('input', (e) => {
+  settings.bgUrl = e.target.value.trim();
+  applyBranding();
+});
+document.getElementById('chkWm').addEventListener('change', (e) => {
+  settings.watermark = e.target.checked;
+  applyBranding();
+});
+document.getElementById('inpBet').addEventListener('change', (e) => {
+  const v = parseInt(e.target.value, 10);
+  if(!isNaN(v) && v > 0){ bet = v; updateWallet(); }
+});
+document.getElementById('inpMLine').addEventListener('change', (e) => {
+  const v = parseInt(e.target.value, 10); if(!isNaN(v)) multiLine = v;
+});
+document.getElementById('inpMCorner').addEventListener('change', (e) => {
+  const v = parseInt(e.target.value, 10); if(!isNaN(v)) multiCorner = v;
+});
+document.getElementById('inpMFull').addEventListener('change', (e) => {
+  const v = parseInt(e.target.value, 10); if(!isNaN(v)) multiFull = v;
+});
+document.getElementById('chkStopFirst').addEventListener('change', (e) => {
+  stopOnFirstWin = e.target.checked;
+});
+
+/* Logo upload */
+document.getElementById('inpLogo').addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    settings.logo = ev.target.result;
+    applyBranding();
+    log('🖼 Logo updated.', 'good');
+  };
+  reader.readAsDataURL(file);
+});
+document.getElementById('clearLogo').addEventListener('click', () => {
+  settings.logo = null;
+  document.getElementById('inpLogo').value = '';
+  applyBranding();
+  log('🖼 Logo cleared.', 'gold');
+});
+
+/* Persistence buttons */
+document.getElementById('saveCfg').addEventListener('click', () => {
+  pullSettingsFromUI();
+  saveSettings();
+});
+document.getElementById('loadCfg').addEventListener('click', () => {
+  if(loadSettings()){
+    pushSettingsToUI();
+    applyTheme(settings.theme, settings.accent);
+    applyBranding();
+    updateWallet();
+    log('📂 ' + i18n[currentLang].loaded, 'good');
+  } else {
+    log('⚠ No saved settings found.', 'warn');
+  }
+});
+document.getElementById('resetCfg').addEventListener('click', () => {
+  settings = { channel:'NAGEELLE BOORANA BINGO', tagline:'200 Players • Live Caller • Auto Win Tracker',
+               theme:'midnight', accent:'#3b82f6', logo:null, bgUrl:'', watermark:true };
+  bet = 50; multiLine = 5; multiCorner = 8; multiFull = 50; stopOnFirstWin = true;
+  pushSettingsToUI();
+  applyTheme('midnight', null);
+  applyBranding();
+  updateWallet();
+  log('↺ ' + i18n[currentLang].defaults, 'gold');
+});
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown', (e) => {
+  if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if(e.code === 'Space'){ e.preventDefault(); drawBall(); }
+  if(e.key === 'a' || e.key === 'A'){ toggleAuto(); }
+  if(e.key === 'n' || e.key === 'N'){ newRound(); }
+  if(e.key === 'r' || e.key === 'R'){ resetBoard(); }
+});
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+(function boot(){
+  /* Settings */
+  const hadSettings = loadSettings();
+  if(!hadSettings){
+    settings = { channel:'NAGEELLE BOORANA BINGO', tagline:'200 Players • Live Caller • Auto Win Tracker',
+                 theme:'midnight', accent:'#3b82f6', logo:null, bgUrl:'', watermark:true };
+  }
+  buildThemeChips();
+  applyTheme(settings.theme, settings.accent);
+  applyBranding();
+  pushSettingsToUI();
+
+  /* Players */
+  initPlayers();
+  buildPlayers();
+
+  /* Board */
+  buildBoard();
+
+  /* Round 1 */
+  newRound();
+
+  /* Language */
+  applyLang('om');
+
+  log('🎰 Nageelle Boorana BINGO — 200 Player Engine ready.');
+  log('   Draw = Space • Auto = A • New Round = N • Reset = R');
+  log('   Win detection: 5-in-a-row · Corners · Full House (auto stop).');
+})();
+</script>
+</body>
+</html>
