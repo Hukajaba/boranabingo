@@ -1808,5 +1808,109 @@ document.addEventListener('keydown', (e) => {
   log('   Win detection: 5-in-a-row · Corners · Full House (auto stop).');
 })();
 </script>
+<script>
+  const API_BASE = "https://onrender.com";
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  const initData = tg?.initData || "";
+  let currentUser = null;
+  let isAdmin = false;
+
+  async function apiPost(path, payload = {}) {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ initData, ...payload })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Request failed");
+    return data;
+  }
+
+  // 1. Authenticate & Register Player on Load
+  async function initPlayer() {
+    if (!initData) return;
+    try {
+      const startParam = tg?.initDataUnsafe?.start_param || null;
+      const data = await apiPost("/api/auth", { referrerId: startParam });
+      currentUser = data.profile;
+      isAdmin = data.isAdmin;
+      console.log("Logged in:", currentUser.first_name, "Balance:", currentUser.balance);
+    } catch (err) {
+      console.error("Auth error:", err.message);
+    }
+  }
+
+  // 2. Claim Card (1-200)
+  async function claimCard(cardNumber) {
+    try {
+      const res = await apiPost("/api/claim-card", { cardNumber });
+      tg?.showAlert(`✅ Card #${cardNumber} claimed! Balance: ${res.newBalance} ETB`);
+      syncGameState();
+    } catch (err) {
+      tg?.showAlert(`❌ ${err.message}`);
+    }
+  }
+
+  // 3. System Commands (/deposit, /withdrawal, /invite, /newgame)
+  async function requestTransaction(type) {
+    const raw = prompt(`Enter ${type} amount (ETB):`, "100");
+    if (!raw) return;
+    try {
+      await apiPost("/api/transaction", { type, amount: Number(raw) });
+      tg?.showAlert(`✅ ${type.toUpperCase()} request for ${raw} ETB submitted!`);
+    } catch (err) {
+      tg?.showAlert(`❌ ${err.message}`);
+    }
+  }
+
+  function shareInvite() {
+    if (!currentUser) return;
+    const link = `https://t.me{currentUser.id}`;
+    navigator.clipboard?.writeText(link);
+    tg?.showAlert(`🔗 Referral link copied:\n${link}`);
+  }
+
+  async function drawNextBall() {
+    try {
+      const res = await apiPost("/api/draw");
+      if (res.done) tg?.showAlert("All 75 balls have been drawn!");
+      syncGameState();
+    } catch (err) {
+      tg?.showAlert(`❌ ${err.message}`);
+    }
+  }
+
+  async function startNewRound() {
+    if (!confirm("Reset all cards and called numbers for a new round?")) return;
+    try {
+      const res = await apiPost("/api/newgame");
+      tg?.showAlert(`🎲 Round #${res.round} started!`);
+      syncGameState();
+    } catch (err) {
+      tg?.showAlert(`❌ ${err.message}`);
+    }
+  }
+
+  // 4. Sync Called Balls & Claimed Cards every 2.5 seconds
+  async function syncGameState() {
+    try {
+      const res = await fetch(`${API_BASE}/api/state`);
+      const { state, cards } = await res.json();
+      const calledCount = (state.calledNumbers || []).length;
+      document.title = `BINGO • Round ${state.round || 0} (${calledCount}/75)`;
+    } catch (err) {
+      console.warn("Sync retry...", err.message);
+    }
+  }
+
+  initPlayer();
+  syncGameState();
+  setInterval(syncGameState, 2500);
+</script>
 </body>
 </html>
