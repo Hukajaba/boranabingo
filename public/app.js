@@ -46,6 +46,36 @@ function startPolling() {
   }, 2000);
 }
 
+/* ---------- Telebirr Real Deposit ---------- */
+window.startTelebirrDeposit = async function (amount) {
+  const depositAmount = Number(amount) || Number(prompt('Enter deposit amount in ETB (min 10):', '100'));
+  if (!depositAmount || depositAmount < 10) return;
+
+  if (!tg?.initData) {
+    alert('Please open this game inside Telegram to deposit via Telebirr.');
+    return;
+  }
+
+  try {
+    const r = await fetch(`${API_BASE}/api/telebirr/deposit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        initData: tg.initData,
+        amount: depositAmount
+      })
+    });
+    const data = await r.json();
+    if (data.checkoutUrl) {
+      tg.openLink(data.checkoutUrl);
+    } else {
+      alert(data.error || 'Could not start Telebirr payment');
+    }
+  } catch (e) {
+    alert('Network error: ' + e.message);
+  }
+};
+
 document.addEventListener('DOMContentLoaded', async () => {
   await authenticate();
   startPolling();
