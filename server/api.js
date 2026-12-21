@@ -211,6 +211,132 @@ app.post('/api/draw', async (req, res) => {
     res.status(500).json({ error: e.message });
   }
 });
+/* ---------- Telebirr C2B Web Checkout ---------- */
+const TELEBIRR_BASE = 'https://ethiotelebirr.et';
+
+function signTelebirrPayload(fields) {
+  const exclude = ['sign', 'sign_type', 'header', 'refund_info', 'openType', 'raw_request'];
+  const sortedKeys = Object.keys(fields)
+    .filter((k) => !exclude.includes(k) && fields[k] !== '' && fields[k] !== undefined)
+    .sort();
+  const signString = sortedKeys.map((k) => `${k}=${fields[k]}`).join('&');
+
+  const signer = crypto.createSign('RSA-SHA256');
+  signer.update(signString, 'utf8');
+  return signer.sign(process.env.TELEBIRR_PRIVATE_KEY.replace(/\\n/g, '\n'), 'base64');
+}
+
+async function applyFabricToken() {
+  const res = await fetch(`${TELEBIRR_BASE}/payment/v1/token`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-APP-Key': process.env.CLIENT_ID
+    },
+    body: JSON.stringify({ appSecret: process.env.APP_SECRET })
+  });
+  const data = await res.json();
+  if (!data.token) throw new Error('Failed to get Telebirr Fabric Token');
+  return data.token;
+}
+
+app.post('/api/telebirr/deposit', async (req, res) => {
+  const { initData, amount } = req.body;
+  const user = validateTelegram(initData);
+  if (!user) return res.status(401).json({ error: 'Invalid Telegram auth' });
+
+  const value = Number(amount);
+  if (!value || value < 10) return res.status(400).json({ error: 'Minimum deposit is 10 ETB' });
+
+  try {
+    const token = await applyFabricToken();
+    const merchOrderId = `BB${user.id}_${Date.now()}`;
+    const timestamp = Math.floor(Date.now() / 1000).toString();
+    const nonceStr = crypto.randomBytes(16).toString('hex');
+
+    const bizContent = {
+      appid: process.env.MERCHANT_APP_ID,
+      merch_code: process.env.SHORT_CODE,
+      merch_order_id: merchOrderId,
+      trade_type: 'Checkout',
+      title: 'Nageelle Boorana Bingo Deposit',
+      total_amount: value.toFixed(2),
+      trans_currency: 'ETB',
+      timeout_express: '30m',
+      notify_url: `${process.env.WEBAPP_URL}/api/telebirr/notify`,
+      redirect_url: process.env.WEBAPP_URL
+    };
+
+    const payload = {
+      timestamp,
+      nonce_str: nonceStr,
+      method: 'payment.preorder',
+      version: '1.0',
+      biz_content: bizContent
+    };
+
+    const flatForSign = {
+      timestamp,
+      nonce_str: nonceStr,
+      method: 'payment.preorder',
+      version: '1.0',
+      ...bizContent
+    };
+    payload.sign = signTelebirrPayload(flatForSign);
+    payload.sign_type = 'SHA256WithRSA';
+
+    const orderRes = await fetch(`${TELEBIRR_BASE}/payment/v1/merchant/preOrder`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-APP-Key': process.env.CLIENT_ID,
+        Authorization: token
+      },
+      body: JSON.stringify(payload)
+    });
+    const orderData = await orderRes.json();
+
+    await db.ref(`telebirr_orders/${merchOrderId}`).set({
+      merchOrderId,
+      userId: user.id,
+      amount: value,
+      status: 'pending',
+      createdAt: Date.now()
+    });
+
+    const rawRequest = orderData?.biz_content?.raw_request || '';
+    const checkoutUrl = rawRequest
+      ? `https://ethiotelebirr.et{rawRequest}`
+      : null;
+
+    res.json({ ok: true, checkoutUrl, orderData });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+/* ---------- Telebirr Payment Webhook (Auto-Credit Player) ---------- */
+app.post('/api/telebirr/notify', async (req, res) => {
+  try {
+    const { merch_order_id, trade_status } = req.body;
+    if (trade_status === 'Completed' || trade_status === 'PAY_SUCCESS') {
+      const orderRef = db.ref(`telebirr_orders/${merch_order_id}`);
+      const snap = await orderRef.once('value');
+      const order = snap.val();
+
+      if (order && order.status === 'pending') {
+        await orderRef.update({ status: 'completed', completedAt: Date.now() });
+        const playerRef = db.ref(`players/${order.userId}`);
+        const pSnap = await playerRef.once('value');
+        const currentBal = Number(pSnap.val()?.balance || 0);
+        await playerRef.update({ balance: currentBal + Number(order.amount) });
+      }
+    }
+    res.json({ code: 0, msg: 'success' });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 
 /* ---------- POST /api/newgame (Admin Reset Round) ---------- */
 app.post('/api/newgame', async (req, res) => {
@@ -236,10 +362,8 @@ app.post('/api/newgame', async (req, res) => {
     res.status(500).json({ error: e.message });
   }
 });
-
 /* ---------- Serve WebApp ---------- */
 app.get('*', (req, res) => res.sendFile(__dirname + '/../public/index.html'));
-
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`🚀 API listening on port ${PORT}`);
